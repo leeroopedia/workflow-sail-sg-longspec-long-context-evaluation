@@ -1,0 +1,37 @@
+# LongSpec Long Context Evaluation - Default Configuration
+# ========================================================
+
+# Benchmark selection
+benchmark: "longbench"  # Options: "longbench", "aime"
+
+# Model configuration
+model:
+  name: "vicuna7b"  # Options: vicuna7b, vicuna13b, longchat7b, longchat13b, llama8b, qwq
+  # Target and draft model paths are auto-resolved from model name.
+  # Override with explicit paths if using custom checkpoints:
+  # target_path: "lmsys/vicuna-7b-v1.5-16k"
+  # draft_path: "sail/longspec-vicuna-7b-v1.5-16k"
+
+# Inference method
+inference:
+  method: "tree"  # Options: vanilla, vanilla_torch, seq, tree, magicdec
+  temperature: 0.0  # 0.0 = greedy decoding
+  max_gen_len: 1024  # Max tokens to generate (1024 for LongBench, 20000 for AIME)
+  gamma: 4  # Draft sequence length for sequential speculative decoding
+  tree_shape: [4, 16, 16, 16, 16]  # Tree branching factors for tree speculation
+
+# LongBench-specific settings
+longbench:
+  task: "gov_report"  # Options: gov_report, qmsum, multi_news, lcc, repobench-p
+  data_path_prefix: "./data/longbench"  # Directory containing {task}.jsonl files
+  test_length: 0  # Number of test samples (0 = use all)
+
+# AIME-specific settings
+aime:
+  id_min: 60  # Minimum AIME problem ID
+  id_max: 60  # Maximum AIME problem ID (AIME 2024: 60-89)
+
+# Output settings
+output:
+  log_dir: "./results"  # Directory for result logs
+  verbose: true  # Print per-sample outputs

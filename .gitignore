@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+venv/
+.env/
+.venv/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Results and logs
+results/
+long-bench_results/
+*.log
+
+# Model weights
+*.pth
+*.bin
+*.safetensors
+
+# Data files
+*.jsonl
+data/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Triton cache
+.triton/
